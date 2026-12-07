@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CRM Terrain" />
+  <meta name="application-name" content="CRM Terrain" />
+  <meta name="theme-color" content="#1B4332" />
+  <title>Mini CRM Terrain — 20 000+ Prospects, Vocal & Excel</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script>
+    (function setupDynamicPWA() {
+      try {
+        const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1B4332"/><text x="96" y="122" font-size="96" text-anchor="middle" fill="#FFFFFF">🌿</text></svg>';
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+        const appleLink = document.createElement("link");
+        appleLink.rel = "apple-touch-icon";
+        appleLink.href = iconUrl;
+        document.head.appendChild(appleLink);
+
+        const manifest = {
+          name: "Mini CRM Terrain — Vocal & Excel",
+          short_name: "CRM Terrain",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#F1F5F9",
+          theme_color: "#1B4332",
+          icons: [
+            {
+              src: iconUrl,
+              sizes: "192x192",
+              type: "image/svg+xml",
+              purpose: "any"
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --primary: #1B4332;
+      --primary-light: #2D6A4F;
+      --primary-soft: #D8F3DC;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .brand p { margin: 0; font-size: 0.75rem; opacity: 0.88; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .save-pill {
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
+
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; min-height: 38px; }
+    .btn-md { padding: 11px 16px; font-size: 0.92rem; min-height: 46px; }
+    .btn-car { padding: 16px 20px; font-size: 1.05rem; min-height: 60px; border-radius: 16px; font-weight: 700; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-secondary { background: #E2E8F0; color: var(--text); }
+    .btn-secondary:hover { background: #CBD5E1; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #B45309; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.25); }
+    .btn-save-top { background: #10B981; color: #052E16; font-weight: 700; }
+    .btn-save-top:hover { background: #34D399; }
+
+    .mobile-tabs {
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 64px;
+      z-index: 35;
+    }
+
+    .mobile-tab {
+      flex: 1;
+      padding: 11px 6px;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      font-size: 0.8rem;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mobile-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #F0FDF4;
+    }
+
+    .app-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: 1fr; padding: 12px; }
+      .hide-mobile { display: none !important; }
+    }
+
+    @media (min-width: 961px) {
+      .mobile-tabs { display: none; }
+      .desktop-mode-bar { display: flex !important; }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #E2E8F0;
+      padding: 16px;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: calc(100vh - 96px);
+      position: sticky;
+      top: 80px;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar { height: auto; position: static; }
+    }
+
+    .search-box { display: flex; flex-direction: column; gap: 8px; }
+
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
+    }
+
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .client-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+    }
+
+    .client-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #E2E8F0;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .client-item:hover { border-color: var(--primary-light); background: #F8FAFC; }
+    .client-item.selected { border-color: var(--primary); background: #ECFDF5; box-shadow: 0 2px 8px rgba(27, 67, 50, 0.1); }
+
+    .client-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .client-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .client-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .badge-actif { background: #DCFCE7; color: #166534; }
+    .badge-prospect { background: #E0F2FE; color: #075985; }
+    .badge-relancer { background: #FEF3C7; color: #92400E; }
+    .badge-inactif { background: #F1F5F9; color: #475569; }
+
+    .workspace { display: flex; flex-direction: column; gap: 16px; }
+    .desktop-mode-bar { display: none; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+    .car-panel {
+      background: linear-gradient(145deg, #0F291E 0%, #1B4332 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(27, 67, 50, 0.22);
+    }
+
+    .car-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .car-header h2 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+
+    .car-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 680px) { .car-grid { grid-template-columns: 1fr; } }
+
+    .car-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .car-box h3 { margin: 0; font-size: 0.95rem; color: #A7F3D0; }
+    .car-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .car-controls button { flex: 1; }
+
+    .transcript-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(255,255,255,0.3);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-height: 64px;
+      font-size: 0.92rem;
+      color: #F8FAFC;
+    }
+
+    .pulse-rec { animation: pulseRed 1.2s infinite; background: var(--danger) !important; }
+
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+    @media (max-width: 760px) { .span-2, .span-3 { grid-column: span 1; } }
+
+    .brands-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .brand-chip {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+    }
+    .brand-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    .excel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover { border-color: var(--primary); background: #F0FDF4; }
+
+    .progress-wrap {
+      margin-top: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-light);
+      transition: width 0.2s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 520px;
+      margin: 0 auto;
+      background: #0F172A;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .toast.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .step-list { padding-left: 20px; margin: 10px 0; }
+    .step-list li { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🌿</div>
+      <div>
+        <h1>Mini CRM Terrain</h1>
+        <p>20 000+ Prospects · Vocal &amp; Excel</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="save-pill" id="saveStatus"><span class="dot-ok"></span> Sauvegardé</span>
+      <button type="button" class="btn-sm btn-save-top" id="btnTopSave" onclick="manualSaveAll()">💾 Sauvegarder</button>
+      <button type="button" class="btn-sm btn-ghost-light" onclick="openHelpModal()">📱 Raccourci / Aide</button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs">
+    <button class="mobile-tab active" data-tab="car" onclick="switchMobileTab('car', this)">🚗 Voiture / Vocal</button>
+    <button class="mobile-tab" data-tab="list" onclick="switchMobileTab('list', this)">📋 Clients (<span id="mobCount">0</span>)</button>
+    <button class="mobile-tab" data-tab="fiche" onclick="switchMobileTab('fiche', this)">🏥 Fiche Client</button>
+    <button class="mobile-tab" data-tab="excel" onclick="switchMobileTab('excel', this)">📊 Excel</button>
+  </nav>
+
+  <main class="app-shell">
+    <aside class="sidebar card" id="panel-list">
+      <div class="search-box">
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="searchInput" placeholder="🔍 Nom pharmacie, ville, CP, ID..." oninput="renderClientList()" />
+          <button class="btn-sm btn-primary" onclick="createNewClient()" title="Nouveau client">+ Client</button>
+        </div>
+        <div class="filter-row">
+          <select id="deptFilter" onchange="renderClientList()">
+            <option value="">Tous départements</option>
+          </select>
+          <select id="statusFilter" onchange="renderClientList()">
+            <option value="">Tous statuts</option>
+            <option value="Client actif">Client actif</option>
+            <option value="Prospect">Prospect</option>
+            <option value="À relancer">À relancer</option>
+            <option value="Inactif">Inactif</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted);">
+          <span id="listSummary">0 client affiché</span>
+          <span id="totalSummary">Base : 0</span>
+        </div>
+      </div>
+
+      <div class="client-list" id="clientListContainer"></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="desktop-mode-bar card" style="padding:10px 14px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-sm btn-primary" onclick="triggerGlobalVoiceCommand()">🎙️ Commande vocale ("Briefing Pharmacie...")</button>
+          <button class="btn-sm btn-accent" onclick="exportToExcel()">📥 Exporter Excel (.xlsx)</button>
+          <button class="btn-sm btn-secondary" onclick="exportToCSV()">📄 Exporter CSV</button>
+        </div>
+        <div style="font-size:0.82rem; color:var(--text-muted);">
+          Client sélectionné : <strong id="topSelectedLabel">—</strong>
+        </div>
+      </div>
+
+      <div class="car-panel" id="panel-car">
+        <div class="car-header">
+          <div>
+            <h2>🚗 Mode Voiture — Mains-Libres</h2>
+            <div style="font-size:0.85rem; opacity:0.9;" id="carClientBanner">Sélectionnez une pharmacie ci-dessous ou dictez son nom</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="carQuickSelect" onchange="selectClientById(this.value)" style="max-width:240px; padding:8px 10px; font-size:0.88rem;"></select>
+            <button class="btn-sm btn-ghost-light" id="btnGlobalCmd" onclick="triggerGlobalVoiceCommand()">🗣️ Chercher à la voix</button>
+          </div>
+        </div>
+
+        <div class="car-grid">
+          <div class="car-box">
+            <h3>🔊 1. Avant le RDV : Écouter le récapitulatif</h3>
+            <p style="margin:0; font-size:0.83rem; opacity:0.9;">
+              Lit à voix haute le contact, statut, dernière visite, marques référencées, CA et l'historique complet des notes.
+            </p>
+            <div class="car-controls">
+              <button class="btn-car btn-accent" id="btnSpeakBriefing" onclick="speakClientBriefing()">▶️ Écouter le briefing</button>
+              <button class="btn-car btn-ghost-light" style="flex:0 0 auto;" onclick="stopSpeaking()" title="Arrêter la lecture">⏹️</button>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; opacity:0.85;">
+              <span>Vitesse de lecture :</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-sm btn-ghost-light" style="min-height:30px; padding:4px 8px;" onclick="setSpeechRate(0.9)">0.9x</button>
+                <button class="btn-sm btn-ghost-light" style="min-height:30px; padding:4px 8px;" onclick="setSpeechRate(1.05)">1.0x</button>
+                <button class="btn-sm btn-ghost-light" style="min-height:30px; padding:4px 8px;" onclick="setSpeechRate(1.25)">1.25x</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-box">
+            <h3>🎙️ 2. Sortie de RDV : Dicter le compte rendu</h3>
+            <p style="margin:0; font-size:0.83rem; opacity:0.9;">
+              Ex : <em>« Statut client actif, Pukka oui, Logona oui, vu le titulaire, intéressé par le présentoir de janvier »</em>
+            </p>
+            <div class="car-controls">
+              <button class="btn-car btn-primary" id="btnDictateNote" style="background:#10B981; color:#06281E;" onclick="toggleDictation()">🎙️ Dicter le compte rendu</button>
+              <button class="btn-car btn-ghost-light" style="flex:0 0 auto;" onclick="saveDictatedNote()" title="Ajouter à la fiche">💾 Valider</button>
+            </div>
+            <div class="transcript-box" id="liveTranscript" contenteditable="true" oninput="saveDraftToStorage()">Votre dictée apparaîtra ici en direct (ou cliquez pour saisir/corriger)...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="panel-fiche">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.78rem; font-weight:700; color:var(--primary-light);" id="ficheIdDisplay">ID : —</span>
+            <h2 style="margin:2px 0 0 0; font-size:1.25rem;" id="ficheTitleDisplay">Fiche Client</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-sm btn-secondary" onclick="speakClientBriefing()">🔊 Lire la fiche</button>
+            <button class="btn-sm btn-primary" onclick="saveCurrentClientForm()">💾 Enregistrer la fiche</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field span-2">
+            <label>Nom de l'enseigne / Pharmacie</label>
+            <input type="text" id="f_nom" onchange="autoSaveForm()" />
+          </div>
+          <div class="field">
+            <label>Statut client</label>
+            <select id="f_statut" onchange="autoSaveForm()">
+              <option value="Prospect">Prospect</option>
+              <option value="Client actif">Client actif</option>
+              <option value="À relancer">À relancer</option>
+              <option value="Inactif">Inactif</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Prénom &amp; Nom Contact</label>
+            <input type="text" id="f_contact" placeholder="Ex : Marie Dupont" onchange="autoSaveForm()" />
+          </div>
+          <div class="field">
+            <label>Téléphone</label>
+            <input type="text" id="f_tel" onchange="autoSaveForm()" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="text" id="f_mail" onchange="autoSaveForm()" />
+          </div>
+
+          <div class="field span-2">
+            <label>Adresse</label>
+            <input type="text" id="f_adresse" onchange="autoSaveForm()" />
+          </div>
+          <div class="field">
+            <label>Code Postal &amp; Ville</label>
+            <div style="display:grid; grid-template-columns: 95px 1fr; gap:6px;">
+              <input type="text" id="f_cp" placeholder="CP" onchange="autoSaveForm()" />
+              <input type="text" id="f_ville" placeholder="Ville" onchange="autoSaveForm()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Dernière visite</label>
+            <input type="date" id="f_visite" onchange="autoSaveForm()" />
+          </div>
+          <div class="field">
+            <label>Groupement / Réseau</label>
+            <input type="text" id="f_reseau" onchange="autoSaveForm()" />
+          </div>
+          <div class="field">
+            <label>Total CA Annuel (€ HT)</label>
+            <input type="number" step="0.01" id="f_ca" onchange="autoSaveForm()" />
+          </div>
+
+          <div class="field span-3">
+            <label>Marques référencées (cliquez pour activer / désactiver)</label>
+            <div class="brands-wrap" id="brandsContainer">
+              <div class="brand-chip" data-brand="Pukka" onclick="toggleBrandChip(this)">🍵 Pukka</div>
+              <div class="brand-chip" data-brand="Natracare" onclick="toggleBrandChip(this)">🌸 Natracare</div>
+              <div class="brand-chip" data-brand="Logona" onclick="toggleBrandChip(this)">🌿 Logona</div>
+              <div class="brand-chip" data-brand="Aries" onclick="toggleBrandChip(this)">🐝 Aries</div>
+              <div class="brand-chip" data-brand="Emblica" onclick="toggleBrandChip(this)">🌱 Emblica</div>
+            </div>
+          </div>
+
+          <div class="field span-3">
+            <label>Produits / Gammes travaillés</label>
+            <input type="text" id="f_gammes" placeholder="Ex : Infusions Ayurvédiques, Soins visage anti-âge..." onchange="autoSaveForm()" />
+          </div>
+
+          <div class="field span-3">
+            <label style="display:flex; justify-content:space-between; align-items:center;">
+              <span>Commentaires &amp; Historique des comptes rendus</span>
+              <button type="button" class="btn-sm btn-secondary" style="min-height:28px; padding:2px 10px; font-size:0.75rem;" onclick="stampTodayNote()">+ Ajouter la date du jour</button>
+            </label>
+            <textarea id="f_notes" rows="5" placeholder="Vos comptes rendus de visite s'enregistrent ici avec la date..." onchange="autoSaveForm()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="panel-excel">
+        <h3 style="margin:0 0 10px 0; font-size:1.05rem;">📊 Import &amp; Export Base Prospects (20 000+ lignes)</h3>
+        <p style="margin:0 0 14px 0; font-size:0.86rem; color:var(--text-muted);">
+          Importez vos fichiers <strong>.xlsx</strong>, <strong>.xls</strong>, <strong>.csv</strong> ou <strong>.json</strong>. La lecture Excel gère tous les formats de fichiers tableur et sauvegarde dans <strong>IndexedDB</strong> pour supporter de grandes bases sans saturation.
+        </p>
+
+        <div class="excel-grid">
+          <label class="dropzone" for="fileInputExcel">
+            <div style="font-size:1.6rem; margin-bottom:4px;">📂</div>
+            <strong>Importer Excel / CSV / JSON</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Cliquez pour choisir votre fichier de prospects</div>
+            <input type="file" id="fileInputExcel" accept=".xlsx,.xls,.csv,.json" style="display:none;" onchange="handleFileImport(event)" />
+          </label>
+
+          <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+            <button class="btn-md btn-primary" onclick="exportToExcel()">📥 Exporter en Excel (.xlsx)</button>
+            <button class="btn-md btn-secondary" onclick="exportToCSV()">📄 Exporter en CSV (rapide pour 20 000 lignes)</button>
+            <button class="btn-sm btn-secondary" onclick="resetDemoData()">🔄 Recharger les données d'exemple (8 pharmacies)</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap" id="importProgressWrap">
+          <div class="progress-bar" id="importProgressBar"></div>
+        </div>
+        <div id="importStatusText" style="margin-top:8px; font-size:0.82rem; color:var(--text-muted);"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:1.15rem;">📱 Utilisation, 20 000 prospects &amp; Raccourci</h2>
+        <button class="btn-sm btn-secondary" onclick="closeHelpModal()">✕ Fermer</button>
+      </div>
+      <ol class="step-list" style="font-size:0.9rem;">
+        <li><strong>Import de 20 000 prospects :</strong> Le traitement se fait par lots pour éviter le blocage du navigateur.</li>
+        <li><strong>Raccourci sur Android / iPhone :</strong> Ouvrez la page depuis une URL <code>https://</code> dans Chrome ou Safari, puis utilisez le menu du navigateur pour ajouter à l'écran d'accueil.</li>
+        <li><strong>Continuité PC ↔ Téléphone :</strong> Exportez en <code>.xlsx</code> ou <code>.csv</code> pour transférer la base mise à jour d'un appareil à l'autre.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">
+    <span id="toastMsg">Message</span>
+    <button class="btn-sm btn-ghost-light" style="min-height:28px; padding:2px 8px;" onclick="hideToast()">OK</button>
+  </div>
+
+<script>
+const STORAGE_KEY = "mini_crm_terrain_clients_v1";
+const DRAFT_KEY = "mini_crm_terrain_draft_v1";
+const DB_NAME = "MiniCRMTerrainDB";
+const DB_STORE = "state";
+const BRANDS = ["Pukka", "Natracare", "Logona", "Aries", "Emblica"];
+
+const SAMPLE_CLIENTS = [
+  {
+    id: "PH-00001",
+    nom: "PHARMACIE BRESSANE",
+    contact: "Dr. Claire Morel",
+    tel: "04 74 22 18 40",
+    mail: "contact@pharmacie-bressane.fr",
+    adresse: "14 Place de l'Hôtel de Ville",
+    dept: "01",
+    cp: "01000",
+    ville: "BOURG-EN-BRESSE",
+    reseau: "Giropharm",
+    statut: "Client actif",
+    visite: "2026-11-18",
+    marques: { Pukka: true, Natracare: true, Logona: false, Aries: false, Emblica: false },
+    gammes: "Infusions Pukka bien-être, Hygiène féminine Natracare",
+    ca: 4850,
+    notes: "[18/11/2026] Très bonne rotation sur les coffrets Pukka hiver."
+  },
+  {
+    id: "PH-00002",
+    nom: "PHARMACIE CALMELS",
+    contact: "Dr. Jean-Luc Calmels",
+    tel: "05 65 42 11 09",
+    mail: "pharmacie.calmels@orange.fr",
+    adresse: "28 Avenue de la République",
+    dept: "12",
+    cp: "12000",
+    ville: "RODEZ",
+    reseau: "Totum Pharmaciens",
+    statut: "Client actif",
+    visite: "2026-11-24",
+    marques: { Pukka: true, Natracare: false, Logona: true, Aries: true, Emblica: false },
+    gammes: "Cosmétique bio Logona, Anti-mites & répulsifs Aries",
+    ca: 6320,
+    notes: "[24/11/2026] Réassort Logona validé."
+  },
+  {
+    id: "PH-00003",
+    nom: "PHARMACIE DU MARCHÉ",
+    contact: "Sophie Bernard",
+    tel: "04 67 58 90 12",
+    mail: "phcie.marche34@gmail.com",
+    adresse: "5 Rue des Halles",
+    dept: "34",
+    cp: "34000",
+    ville: "MONTPELLIER",
+    reseau: "Indépendant",
+    statut: "À relancer",
+    visite: "2026-10-15",
+    marques: { Pukka: true, Natracare: false, Logona: false, Aries: false, Emblica: true },
+    gammes: "Compléments Emblica, Tisanes Pukka",
+    ca: 2190,
+    notes: "[15/10/2026] Devis laissé pour implantation Natracare."
+  }
+];
+
+let clients = [];
+let selectedId = null;
+let speechRate = 1.05;
+let recognition = null;
+let isDictating = false;
+let voiceCommandMode = false;
+let dbInstance = null;
+
+window.addEventListener("DOMContentLoaded", async () => {
+  await loadFromStorage();
+  restoreDraftFromStorage();
+  populateDeptFilter();
+  renderClientList();
+  if (clients.length > 0) {
+    selectClientById(clients[0].id);
+  }
+  initSpeechRecognition();
+});
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("IndexedDB indisponible"));
+    if (dbInstance) return resolve(dbInstance);
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE);
+      }
+    };
+    req.onsuccess = () => {
+      dbInstance = req.result;
+      resolve(dbInstance);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbGet(key) {
+  return openIDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readonly");
+    const store = tx.objectStore(DB_STORE);
+    const req = store.get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  }));
+}
+
+function idbPut(key, value) {
+  return openIDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    const store = tx.objectStore(DB_STORE);
+    const req = store.put(value, key);
+    req.onsuccess = () => resolve(true);
+    req.onerror = () => reject(req.error);
+  }));
+}
+
+async function loadFromStorage() {
+  try {
+    const savedList = await idbGet("clients_list");
+    if (Array.isArray(savedList) && savedList.length > 0) {
+      clients = savedList;
+      return;
+    }
+  } catch (e) {}
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        clients = parsed;
+        await saveToStorage(false);
+        return;
+      }
+    }
+  } catch (e) {}
+
+  clients = JSON.parse(JSON.stringify(SAMPLE_CLIENTS));
+  await saveToStorage(false);
+}
+
+function saveDraftToStorage() {
+  const box = document.getElementById("liveTranscript");
+  if (!box) return;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      clientId: selectedId,
+      text: box.textContent,
+      committed: box.dataset.committed || ""
+    }));
+  } catch (e) {}
+}
+
+function restoreDraftFromStorage() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    const box = document.getElementById("liveTranscript");
+    if (d && typeof d.text === "string" && d.text.trim() && !d.text.startsWith("Votre dictée")) {
+      box.textContent = d.text;
+      box.dataset.committed = d.committed || "";
+    }
+  } catch (e) {}
+}
+
+async function saveToStorage(showIndicator = true) {
+  try {
+    await idbPut("clients_list", clients);
+    if (showIndicator) {
+      document.getElementById("saveStatus").innerHTML =
+        '<span class="dot-ok"></span> Sauvegardé ' + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    }
+    return true;
+  } catch (e) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+      if (showIndicator) {
+        document.getElementById("saveStatus").innerHTML =
+          '<span class="dot-ok"></span> Sauvegardé ' + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      }
+      return true;
+    } catch (err) {
+      if (showIndicator) showToast("⚠️ Stockage local plein : exportez en CSV/Excel.");
+      return false;
+    }
+  }
+}
+
+async function manualSaveAll() {
+  if (selectedId) syncFormToSelectedClient();
+  saveDraftToStorage();
+  const ok = await saveToStorage(true);
+  if (ok) showToast(`💾 Sauvegarde effectuée (${clients.length} fiche(s)).`);
+}
+
+async function resetDemoData() {
+  clients = JSON.parse(JSON.stringify(SAMPLE_CLIENTS));
+  await saveToStorage();
+  populateDeptFilter();
+  renderClientList();
+  selectClientById(clients[0].id);
+  showToast("✅ Données d'exemple rechargées.");
+}
+
+function switchMobileTab(tab, btnEl) {
+  document.querySelectorAll(".mobile-tab").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  ["car", "list", "fiche", "excel"].forEach(p => {
+    const el = document.getElementById("panel-" + p);
+    if (!el) return;
+    el.classList.toggle("hide-mobile", p !== tab);
+  });
+}
+
+function populateDeptFilter() {
+  const select = document.getElementById("deptFilter");
+  const current = select.value;
+  const depts = Array.from(new Set(clients.map(c => (c.dept || (c.cp || "").slice(0, 2)).trim()).filter(Boolean))).sort();
+  select.innerHTML = '<option value="">Tous départements</option>' +
+    depts.map(d => `<option value="${escapeHtml(d)}">Dépt. ${escapeHtml(d)}</option>`).join("");
+  select.value = current;
+}
+
+function renderClientList() {
+  const q = normalizeText(document.getElementById("searchInput").value);
+  const dept = document.getElementById("deptFilter").value;
+  const status = document.getElementById("statusFilter").value;
+
+  const filtered = clients.filter(c => {
+    if (dept) {
+      const cDept = (c.dept || (c.cp || "").slice(0, 2)).trim();
+      if (cDept !== dept) return false;
+    }
+    if (status && c.statut !== status) return false;
+    if (q) {
+      const hay = normalizeText(`${c.id} ${c.nom} ${c.ville} ${c.cp} ${c.contact} ${c.reseau}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("mobCount").textContent = clients.length;
+  document.getElementById("totalSummary").textContent = `Base : ${clients.length}`;
+  document.getElementById("listSummary").textContent = `${filtered.length} affiché(s)`;
+
+  const container = document.getElementById("clientListContainer");
+  const visible = filtered.slice(0, 150);
+
+  container.innerHTML = visible.map(c => {
+    const badgeClass = getStatusBadgeClass(c.statut);
+    const activeBrands = BRANDS.filter(b => c.marques && c.marques[b]);
+    return `
+      <div class="client-item ${c.id === selectedId ? "selected" : ""}" onclick="selectClientById('${escapeHtml(c.id)}', true)">
+        <div class="client-item-top">
+          <div class="client-name">${escapeHtml(c.nom)}</div>
+          <span class="badge ${badgeClass}">${escapeHtml(c.statut || "Prospect")}</span>
+        </div>
+        <div class="client-sub">${escapeHtml(c.cp || "")} ${escapeHtml(c.ville || "")} · <small>${escapeHtml(c.id)}</small></div>
+        ${activeBrands.length ? `<div style="font-size:0.74rem; color:#1B4332; font-weight:600;">🌿 ${activeBrands.join(" · ")}</div>` : ""}
+      </div>
+    `;
+  }).join("") + (filtered.length > 150 ? `<div style="text-align:center; font-size:0.8rem; color:var(--text-muted); padding:8px;">Affinez la recherche (${filtered.length - 150} autres clients)...</div>` : "");
+
+  const quickSel = document.getElementById("carQuickSelect");
+  const optionsSource = filtered.length > 0 ? filtered.slice(0, 200) : clients.slice(0, 200);
+  quickSel.innerHTML = optionsSource.map(c =>
+    `<option value="${escapeHtml(c.id)}" ${c.id === selectedId ? "selected" : ""}>${escapeHtml(c.nom)} (${escapeHtml(c.ville || c.cp || "")})</option>`
+  ).join("");
+}
+
+function getStatusBadgeClass(st) {
+  if (st === "Client actif") return "badge-actif";
+  if (st === "À relancer") return "badge-relancer";
+  if (st === "Inactif") return "badge-inactif";
+  return "badge-prospect";
+}
+
+function selectClientById(id, fromMobileList = false) {
+  const client = clients.find(c => c.id === id);
+  if (!client) return;
+  selectedId = client.id;
+
+  document.getElementById("ficheIdDisplay").textContent = `ID : ${client.id}`;
+  document.getElementById("ficheTitleDisplay").textContent = client.nom || "Sans nom";
+  document.getElementById("topSelectedLabel").textContent = `${client.nom} (${client.ville || ""})`;
+  document.getElementById("carClientBanner").innerHTML =
+    `Client actif : <strong>${escapeHtml(client.nom)}</strong> — ${escapeHtml(client.cp || "")} ${escapeHtml(client.ville || "")} (${escapeHtml(client.statut || "Prospect")})`;
+
+  document.getElementById("f_nom").value = client.nom || "";
+  document.getElementById("f_statut").value = client.statut || "Prospect";
+  document.getElementById("f_contact").value = client.contact || "";
+  document.getElementById("f_tel").value = client.tel || "";
+  document.getElementById("f_mail").value = client.mail || "";
+  document.getElementById("f_adresse").value = client.adresse || "";
+  document.getElementById("f_cp").value = client.cp || "";
+  document.getElementById("f_ville").value = client.ville || "";
+  document.getElementById("f_visite").value = client.visite || "";
+  document.getElementById("f_reseau").value = client.reseau || "";
+  document.getElementById("f_ca").value = client.ca || 0;
+  document.getElementById("f_gammes").value = client.gammes || "";
+  document.getElementById("f_notes").value = client.notes || "";
+
+  document.querySelectorAll("#brandsContainer .brand-chip").forEach(chip => {
+    const b = chip.getAttribute("data-brand");
+    chip.classList.toggle("active", !!(client.marques && client.marques[b]));
+  });
+
+  renderClientList();
+  if (fromMobileList && window.innerWidth <= 960) {
+    const ficheTab = document.querySelector('.mobile-tab[data-tab="fiche"]');
+    switchMobileTab("fiche", ficheTab);
+  }
+}
+
+function toggleBrandChip(el) {
+  el.classList.toggle("active");
+  autoSaveForm();
+}
+
+function syncFormToSelectedClient() {
+  const client = clients.find(c => c.id === selectedId);
+  if (!client) return null;
+  client.nom = document.getElementById("f_nom").value.trim() || client.nom;
+  client.statut = document.getElementById("f_statut").value;
+  client.contact = document.getElementById("f_contact").value.trim();
+  client.tel = document.getElementById("f_tel").value.trim();
+  client.mail = document.getElementById("f_mail").value.trim();
+  client.adresse = document.getElementById("f_adresse").value.trim();
+  client.cp = document.getElementById("f_cp").value.trim();
+  client.dept = client.cp.slice(0, 2);
+  client.ville = document.getElementById("f_ville").value.trim().toUpperCase();
+  client.visite = document.getElementById("f_visite").value;
+  client.reseau = document.getElementById("f_reseau").value.trim();
+  client.ca = parseFloat(document.getElementById("f_ca").value) || 0;
+  client.gammes = document.getElementById("f_gammes").value.trim();
+  client.notes = document.getElementById("f_notes").value;
+
+  if (!client.marques) client.marques = {};
+  document.querySelectorAll("#brandsContainer .brand-chip").forEach(chip => {
+    const b = chip.getAttribute("data-brand");
+    client.marques[b] = chip.classList.contains("active");
+  });
+
+  document.getElementById("ficheTitleDisplay").textContent = client.nom;
+  document.getElementById("topSelectedLabel").textContent = `${client.nom} (${client.ville || ""})`;
+  return client;
+}
+
+async function autoSaveForm() {
+  if (!syncFormToSelectedClient()) return;
+  await saveToStorage();
+  renderClientList();
+}
+
+async function saveCurrentClientForm() {
+  await autoSaveForm();
+  showToast("💾 Fiche client enregistrée.");
+}
+
+function stampTodayNote() {
+  const notesEl = document.getElementById("f_notes");
+  const todayStr = new Date().toLocaleDateString("fr-FR");
+  const prefix = `[${todayStr}] `;
+  notesEl.value = notesEl.value ? `${prefix}
+${notesEl.value}` : prefix;
+  notesEl.focus();
+  document.getElementById("f_visite").value = new Date().toISOString().slice(0, 10);
+  autoSaveForm();
+}
+
+async function createNewClient() {
+  const nextNum = clients.length + 1;
+  const newId = "PH-" + String(nextNum).padStart(5, "0");
+  const newClient = {
+    id: newId,
+    nom: "NOUVELLE PHARMACIE",
+    contact: "",
+    tel: "",
+    mail: "",
+    adresse: "",
+    dept: "",
+    cp: "",
+    ville: "",
+    reseau: "",
+    statut: "Prospect",
+    visite: new Date().toISOString().slice(0, 10),
+    marques: { Pukka: false, Natracare: false, Logona: false, Aries: false, Emblica: false },
+    gammes: "",
+    ca: 0,
+    notes: ""
+  };
+  clients.unshift(newClient);
+  await saveToStorage();
+  populateDeptFilter();
+  selectClientById(newId, true);
+  showToast("➕ Nouvelle fiche créée : " + newId);
+}
+
+function setSpeechRate(rate) {
+  speechRate = rate;
+  showToast(`🔊 Vitesse de lecture : ${rate}x`);
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "fr-FR";
+  utter.rate = speechRate;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakClientBriefing() {
+  const c = clients.find(item => item.id === selectedId);
+  if (!c) return;
+  const activeBrands = BRANDS.filter(b => c.marques && c.marques[b]);
+  const briefing = [
+    `Briefing client : ${c.nom}, à ${c.ville || "ville non renseignée"}.`,
+    `Statut : ${c.statut || "Prospect"}.`,
+    c.contact ? `Interlocuteur : ${c.contact}.` : "",
+    c.visite ? `Dernière visite le ${formatDateFrench(c.visite)}.` : "",
+    activeBrands.length ? `Marques : ${activeBrands.join(", ")}.` : "Aucune marque référencée.",
+    c.notes ? `Notes : ${c.notes.replace(/\[|\]/g, " ")}` : ""
+  ].filter(Boolean).join(" ");
+  speakText(briefing);
+}
+
+function initSpeechRecognition() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) return;
+  recognition = new SpeechRec();
+  recognition.lang = "fr-FR";
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.onresult = (event) => {
+    let finalTranscript = "";
+    let interimTranscript = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const piece = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalTranscript += piece + " ";
+      else interimTranscript += piece;
+    }
+    const box = document.getElementById("liveTranscript");
+    if (voiceCommandMode) {
+      box.textContent = "🗣️ Commande : " + (finalTranscript || interimTranscript);
+      if (finalTranscript.trim()) handleVoiceCommandPhrase(finalTranscript.trim());
+    } else {
+      const currentSaved = box.dataset.committed || "";
+      if (finalTranscript) box.dataset.committed = (currentSaved + " " + finalTranscript).trim();
+      box.textContent = (box.dataset.committed + " " + interimTranscript).trim();
+      saveDraftToStorage();
+    }
+  };
+  recognition.onerror = () => stopDictationUI();
+  recognition.onend = () => stopDictationUI();
+}
+
+function toggleDictation() {
+  if (!recognition) {
+    showToast("⚠️ Dictée vocale indisponible sur ce navigateur.");
+    return;
+  }
+  stopSpeaking();
+  if (isDictating) {
+    recognition.stop();
+    stopDictationUI();
+  } else {
+    voiceCommandMode = false;
+    const box = document.getElementById("liveTranscript");
+    box.dataset.committed = "";
+    box.textContent = "🎙️ Écoute en cours...";
+    isDictating = true;
+    const btn = document.getElementById("btnDictateNote");
+    btn.classList.add("pulse-rec");
+    btn.textContent = "⏹️ Terminer la dictée";
+    recognition.start();
+  }
+}
+
+function triggerGlobalVoiceCommand() {
+  if (!recognition) {
+    showToast("⚠️ Reconnaissance vocale indisponible.");
+    return;
+  }
+  stopSpeaking();
+  voiceCommandMode = true;
+  isDictating = true;
+  document.getElementById("liveTranscript").textContent = "🗣️ Dites le nom d'une pharmacie...";
+  recognition.start();
+}
+
+function stopDictationUI() {
+  isDictating = false;
+  voiceCommandMode = false;
+  const btn = document.getElementById("btnDictateNote");
+  if (btn) {
+    btn.classList.remove("pulse-rec");
+    btn.textContent = "🎙️ Dicter le compte rendu";
+  }
+}
+
+function handleVoiceCommandPhrase(phrase) {
+  if (recognition) recognition.stop();
+  stopDictationUI();
+  const norm = normalizeText(phrase);
+  let bestMatch = null;
+  let bestScore = 0;
+  clients.forEach(c => {
+    const cName = normalizeText(c.nom).replace(/pharmacie|grande|du|de|la|des|d'/g, " ").trim();
+    const tokens = cName.split(/\s+/).filter(t => t.length >= 3);
+    let score = 0;
+    tokens.forEach(tok => { if (norm.includes(tok)) score += tok.length; });
+    if (c.ville && norm.includes(normalizeText(c.ville))) score += 4;
+    if (score > bestScore) { bestScore = score; bestMatch = c; }
+  });
+  if (bestMatch && bestScore >= 3) {
+    selectClientById(bestMatch.id);
+    speakClientBriefing();
+  } else {
+    showToast(`❓ Pharmacie non trouvée dans : « ${phrase} »`);
+  }
+}
+
+async function saveDictatedNote() {
+  if (isDictating && recognition) { recognition.stop(); stopDictationUI(); }
+  const client = clients.find(c => c.id === selectedId);
+  if (!client) return;
+  const box = document.getElementById("liveTranscript");
+  const rawText = box.textContent.trim();
+  if (!rawText || rawText.startsWith("Votre dictée") || rawText.startsWith("🎙️")) return;
+  const todayFR = new Date().toLocaleDateString("fr-FR");
+  client.visite = new Date().toISOString().slice(0, 10);
+  const entry = `[${todayFR}] ${rawText}`;
+  client.notes = client.notes ? `${entry}
+${client.notes}` : entry;
+  selectClientById(client.id);
+  await saveToStorage();
+  box.dataset.committed = "";
+  box.textContent = "Votre dictée apparaîtra ici en direct...";
+  showToast(`✅ Note ajoutée à ${client.nom}.`);
+}
+
+function setProgress(pct, label) {
+  const wrap = document.getElementById("importProgressWrap");
+  const bar = document.getElementById("importProgressBar");
+  const txt = document.getElementById("importStatusText");
+  wrap.style.display = "block";
+  bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  if (label) txt.textContent = label;
+}
+
+function handleFileImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const name = file.name.toLowerCase();
+  setProgress(10, `Lecture de ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} Mo)...`);
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      let rows = [];
+      if (name.endsWith(".json")) {
+        const parsed = JSON.parse(e.target.result);
+        if (Array.isArray(parsed)) {
+          await finalizeImportedClients(parsed);
+          return;
+        }
+      } else if (name.endsWith(".csv")) {
+        rows = parseCSV(e.target.result);
+      } else if (typeof XLSX !== "undefined") {
+        setProgress(35, "Analyse du fichier Excel avec SheetJS...");
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array", dense: true });
+        const firstSheet = wb.SheetNames[0];
+        rows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { header: 1, defval: "" });
+      } else {
+        throw new Error("Module Excel indisponible hors ligne — utilisez un fichier .csv.");
+      }
+
+      await importParsedRowsChunked(rows);
+    } catch (err) {
+      console.error(err);
+      setProgress(0, "❌ Échec de l'import : " + (err.message || "fichier non pris en charge"));
+      showToast("❌ Impossible d'importer ce fichier. Essayez en CSV UTF-8.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  if (name.endsWith(".csv") || name.endsWith(".json")) {
+    reader.readAsText(file, "UTF-8");
+  } else {
+    reader.readAsArrayBuffer(file);
+  }
+}
+
+async function importParsedRowsChunked(rows) {
+  if (!rows || rows.length < 2) {
+    setProgress(0, "Aucune ligne trouvée.");
+    return;
+  }
+
+  let headerIdx = 0;
+  for (let i = 0; i < Math.min(rows.length, 15); i++) {
+    const rowStr = normalizeText((rows[i] || []).join(" "));
+    if (rowStr.includes("nom enseigne") || rowStr.includes("id client") || rowStr.includes("pharmacie") || rowStr.includes("nom")) {
+      headerIdx = i;
+      break;
+    }
+  }
+
+  const headers = (rows[headerIdx] || []).map(h => normalizeText(String(h || "")));
+  const findCol = (keywords) => headers.findIndex(h => keywords.some(k => h.includes(k)));
+
+  const idxId = findCol(["id client", "id"]);
+  const idxNom = findCol(["nom enseigne", "enseigne", "pharmacie", "nom"]);
+  const idxNomContact = findCol(["nom contact"]);
+  const idxPrenomContact = findCol(["prenom contact"]);
+  const idxContact = findCol(["contact"]);
+  const idxTel = findCol(["telephone", "tel"]);
+  const idxMail = findCol(["mail", "email"]);
+  const idxAdresse = findCol(["adresse"]);
+  const idxDept = findCol(["departement"]);
+  const idxCp = findCol(["code post", "cp"]);
+  const idxVille = findCol(["ville"]);
+  const idxReseau = findCol(["reseau", "groupement"]);
+  const idxStatut = findCol(["statut"]);
+  const idxVisite = findCol(["derniere visite", "visite"]);
+  const idxNotes = findCol(["commentaire", "note"]);
+  const idxGammes = findCol(["gamme", "produit"]);
+  const idxCa = findCol(["total ca", "ca"]);
+
+  const idxBrands = {};
+  BRANDS.forEach(b => { idxBrands[b] = findCol([normalizeText(b)]); });
+
+  const imported = [];
+  const totalRows = rows.length - (headerIdx + 1);
+  const chunkSize = 2500;
+
+  for (let start = headerIdx + 1; start < rows.length; start += chunkSize) {
+    const end = Math.min(rows.length, start + chunkSize);
+    for (let r = start; r < end; r++) {
+      const row = rows[r];
+      if (!row || row.every(cell => !String(cell || "").trim())) continue;
+      const nom = idxNom >= 0 ? String(row[idxNom] || "").trim() : "";
+      if (!nom) continue;
+
+      const id = (idxId >= 0 && row[idxId]) ? String(row[idxId]).trim() : `PH-${String(imported.length + 1).padStart(5, "0")}`;
+      let contact = "";
+      if (idxPrenomContact >= 0 || idxNomContact >= 0) {
+        contact = [
+          idxPrenomContact >= 0 ? String(row[idxPrenomContact] || "").trim() : "",
+          idxNomContact >= 0 ? String(row[idxNomContact] || "").trim() : ""
+        ].filter(Boolean).join(" ");
+      } else if (idxContact >= 0) {
+        contact = String(row[idxContact] || "").trim();
+      }
+
+      const cp = idxCp >= 0 ? String(row[idxCp] || "").trim() : "";
+      const dept = (idxDept >= 0 && row[idxDept]) ? String(row[idxDept]).trim() : cp.slice(0, 2);
+
+      const marques = {};
+      BRANDS.forEach(b => {
+        const val = idxBrands[b] >= 0 ? normalizeText(String(row[idxBrands[b]] || "")) : "";
+        marques[b] = ["oui", "1", "true", "x", "actif"].includes(val);
+      });
+
+      imported.push({
+        id,
+        nom,
+        contact,
+        tel: idxTel >= 0 ? String(row[idxTel] || "").trim() : "",
+        mail: idxMail >= 0 ? String(row[idxMail] || "").trim() : "",
+        adresse: idxAdresse >= 0 ? String(row[idxAdresse] || "").trim() : "",
+        dept,
+        cp,
+        ville: idxVille >= 0 ? String(row[idxVille] || "").trim() : "",
+        reseau: idxReseau >= 0 ? String(row[idxReseau] || "").trim() : "",
+        statut: (idxStatut >= 0 && row[idxStatut]) ? String(row[idxStatut]).trim() : "Prospect",
+        visite: idxVisite >= 0 ? normalizeDateInput(String(row[idxVisite] || "").trim()) : "",
+        marques,
+        gammes: idxGammes >= 0 ? String(row[idxGammes] || "").trim() : "",
+        ca: idxCa >= 0 ? (parseFloat(String(row[idxCa] || "0").replace(",", ".")) || 0) : 0,
+        notes: idxNotes >= 0 ? String(row[idxNotes] || "").trim() : ""
+      });
+    }
+
+    const pct = 40 + Math.round(((end - headerIdx - 1) / Math.max(1, totalRows)) * 45);
+    setProgress(pct, `Traitement des fiches : ${imported.length} / ${totalRows}...`);
+    await new Promise(r => setTimeout(r, 0));
+  }
+
+  await finalizeImportedClients(imported);
+}
+
+async function finalizeImportedClients(list) {
+  if (!Array.isArray(list) || list.length === 0) {
+    setProgress(0, "Aucune fiche valide trouvée.");
+    return;
+  }
+  setProgress(90, `Enregistrement de ${list.length} fiches dans IndexedDB...`);
+  clients = list;
+  await saveToStorage(true);
+  populateDeptFilter();
+  renderClientList();
+  selectClientById(clients[0].id);
+  setProgress(100, `✅ ${clients.length} prospects importés et sauvegardés.`);
+  showToast(`🎉 ${clients.length} prospects importés !`);
+}
+
+function parseCSV(text) {
+  const clean = text.replace(/^﻿/, "");
+  const firstLine = clean.split(/?
+/)[0] || "";
+  const sep = (firstLine.split(";").length >= firstLine.split(",").length) ? ";" : ",";
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    const next = clean[i + 1];
+    if (ch === '"') {
+      if (inQuotes && next === '"') { cell += '"'; i++; }
+      else { inQuotes = !inQuotes; }
+    } else if (ch === sep && !inQuotes) {
+      row.push(cell); cell = "";
+    } else if ((ch === "
+" || (ch === "" && next === "
+")) && !inQuotes) {
+      if (ch === "") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function exportToCSV() {
+  const headers = [
+    "ID Client", "Nom enseigne", "Contact", "Téléphone", "Mail", "Adresse",
+    "Département", "Code postal", "Ville", "Réseau", "Statut client",
+    "Dernière visite", "Commentaires & Notes", ...BRANDS, "Produits / Gammes travaillés", "Total CA (€ HT)"
+  ];
+  const lines = [headers.join(";")];
+  clients.forEach(c => {
+    const row = [
+      c.id, c.nom, c.contact, c.tel, c.mail, c.adresse,
+      c.dept, c.cp, c.ville, c.reseau, c.statut,
+      c.visite, (c.notes || "").replace(/?
+/g, " | "),
+      ...BRANDS.map(b => (c.marques && c.marques[b]) ? "Oui" : "Non"),
+      c.gammes, String(c.ca || 0).replace(".", ",")
+    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`);
+    lines.push(row.join(";"));
+  });
+  const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+  triggerDownload(blob, `CRM_Prospects_${clients.length}_${new Date().toISOString().slice(0, 10)}.csv`);
+  showToast(`📄 Export CSV généré (${clients.length} lignes).`);
+}
+
+function exportToExcel() {
+  if (typeof XLSX === "undefined") {
+    exportToCSV();
+    return;
+  }
+  const data = clients.map(c => ({
+    "ID Client": c.id,
+    "Nom enseigne": c.nom,
+    "Contact": c.contact,
+    "Téléphone": c.tel,
+    "Mail": c.mail,
+    "Adresse": c.adresse,
+    "Département": c.dept,
+    "Code postal": c.cp,
+    "Ville": c.ville,
+    "Réseau": c.reseau,
+    "Statut client": c.statut,
+    "Dernière visite": c.visite,
+    "Commentaires & Notes": c.notes || "",
+    "Pukka": (c.marques && c.marques.Pukka) ? "Oui" : "Non",
+    "Natracare": (c.marques && c.marques.Natracare) ? "Oui" : "Non",
+    "Logona": (c.marques && c.marques.Logona) ? "Oui" : "Non",
+    "Aries": (c.marques && c.marques.Aries) ? "Oui" : "Non",
+    "Emblica": (c.marques && c.marques.Emblica) ? "Oui" : "Non",
+    "Produits / Gammes travaillés": c.gammes || "",
+    "Total CA (€ HT)": Number(c.ca || 0)
+  }));
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Prospects_CRM");
+  XLSX.writeFile(wb, `CRM_Prospects_${clients.length}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  showToast(`📥 Fichier Excel (.xlsx) exporté (${clients.length} lignes).`);
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function normalizeText(str) {
+  return String(str || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function normalizeDateInput(val) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return val;
+  const m = val.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  return "";
+}
+
+function formatDateFrench(iso) {
+  if (!iso) return "";
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function openHelpModal() { document.getElementById("helpModal").classList.add("open"); }
+function closeHelpModal() { document.getElementById("helpModal").classList.remove("open"); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const box = document.getElementById("toastBox");
+  document.getElementById("toastMsg").textContent = msg;
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4200);
+}
+function hideToast() { document.getElementById("toastBox").classList.remove("show"); }
+</script>
+</body>
+</html>
